@@ -18,7 +18,7 @@ import java.util.Locale;
 import android.view.animation.DecelerateInterpolator;
 
 public class MainActivity extends Activity {
-  DB db; LinearLayout root, body; long balance=0; int blue=Color.rgb(35,105,220), navy=Color.rgb(20,31,58), teal=Color.rgb(35,190,160), ink=Color.rgb(31,42,65), muted=Color.rgb(112,124,145), canvas=Color.rgb(243,246,251);
+  DB db; LinearLayout root, body; long balance=0;
   public void onCreate(Bundle b){super.onCreate(b); db=new DB(this); showHome();}
   int orange=Color.rgb(244,119,33), orangeDark=Color.rgb(221,91,19), ink=Color.rgb(48,43,39), muted=Color.rgb(132,123,115), canvas=Color.rgb(255,248,242), softOrange=Color.rgb(255,239,225), navy=Color.rgb(70,48,34), teal=Color.rgb(244,119,33);
   int dp(int n){return (int)(n*getResources().getDisplayMetrics().density+.5f);}
