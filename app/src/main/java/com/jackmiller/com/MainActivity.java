@@ -29,7 +29,7 @@ public class MainActivity extends Activity {
   TextView heading(String s){TextView t=text(s,18);t.setTypeface(null,Typeface.BOLD);t.setTextColor(navy);return t;}
   void section(LinearLayout target,String title){TextView t=heading(title);t.setPadding(dp(2),dp(18),dp(2),dp(8));target.addView(t);}
   String money(long n){return NumberFormat.getCurrencyInstance(new Locale("id","ID")).format(n);}
-  void addAnimated(View view){view.setAlpha(0f);view.setTranslationY(dp(10));body.addView(view);view.animate().alpha(1f).translationY(0f).setDuration(240).setInterpolator(new DecelerateInterpolator()).start();}
+  void addAnimated(View view){view.setAlpha(0f);view.setTranslationY(dp(10));LinearLayout.LayoutParams params=new LinearLayout.LayoutParams(-1,-2);params.bottomMargin=dp(7);body.addView(view,params);view.animate().alpha(1f).translationY(0f).setDuration(240).setInterpolator(new DecelerateInterpolator()).start();}
   String dateTime(long millis){return new SimpleDateFormat("dd MMM, HH:mm",new Locale("id","ID")).format(new Date(millis));}
   void base(String title){root=new LinearLayout(this);root.setAlpha(0f);root.setTranslationY(dp(8));root.setOrientation(1);root.setPadding(dp(18),dp(16),dp(18),dp(12));root.setBackgroundColor(canvas);setContentView(root);
     LinearLayout top=new LinearLayout(this);top.setOrientation(1);TextView brand=text("DUITKU  /  WARUNGJACK",11);brand.setTextColor(teal);brand.setTypeface(null,Typeface.BOLD);top.addView(brand);TextView h=text(title,27);h.setTextColor(navy);h.setTypeface(null,Typeface.BOLD);h.setPadding(dp(2),dp(2),dp(2),dp(12));top.addView(h);root.addView(top);
