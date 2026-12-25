@@ -51,20 +51,22 @@ public class SplashActivity extends Activity {
             GradientDrawable.Orientation.TL_BR,
             new int[]{Color.rgb(250,135,54),Color.rgb(221,91,19)});
         badge.setShape(GradientDrawable.OVAL);
-        badgeView.setBackground(badge);
-        badgeView.setElevation(dp(12));
+        // Transparent logo presentation: keep the mark free of a badge/background.
+        badgeView.setBackgroundColor(Color.TRANSPARENT);
+        badgeView.setElevation(0f);
         ImageView logo = new ImageView(this);
         logo.setImageResource(R.drawable.ic_wj_logo);
         logo.setScaleType(ImageView.ScaleType.FIT_CENTER);
         badgeView.addView(logo,new FrameLayout.LayoutParams(dp(112),dp(112),Gravity.CENTER));
-        center.addView(badgeView,new LinearLayout.LayoutParams(dp(164),dp(164)));
+        center.addView(badgeView,new LinearLayout.LayoutParams(dp(184),dp(164)));
 
         TextView brand = new TextView(this);
         brand.setText("WARUNG JACK");
         brand.setTextColor(Color.rgb(65,43,30));
         brand.setTextSize(25);
         brand.setLetterSpacing(0.12f);
-        brand.setTypeface(Typeface.create("sans-serif",Typeface.BOLD));
+        brand.setTypeface(Typeface.create("casual",Typeface.BOLD));
+        brand.setShadowLayer(dp(1.6f),dp(1),dp(2),Color.rgb(244,119,33));
         brand.setGravity(Gravity.CENTER);
         LinearLayout.LayoutParams brandParams = new LinearLayout.LayoutParams(-2,-2);
         brandParams.topMargin = dp(24);
